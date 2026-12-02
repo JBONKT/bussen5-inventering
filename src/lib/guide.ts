@@ -67,7 +67,17 @@ export const GUIDE_FILE = rawSteps as GuideStepFile
 export const GUIDE_STEPS: GuideStep[] = GUIDE_FILE.steps
 
 const GUIDE_KEY = 'bussen5-guide-v1'
-const BRIDGE_URL = 'http://127.0.0.1:5175'
+const BRIDGE_PORT = 5175
+
+/** Same host as the page (LAN IP on phone) so the bridge is reachable off-localhost. */
+function bridgeBaseUrl(): string {
+  const fromEnv = import.meta.env.VITE_BRIDGE_URL as string | undefined
+  if (fromEnv?.trim()) return fromEnv.replace(/\/$/, '')
+  if (typeof window !== 'undefined' && window.location?.hostname) {
+    return `http://${window.location.hostname}:${BRIDGE_PORT}`
+  }
+  return `http://127.0.0.1:${BRIDGE_PORT}`
+}
 
 export function loadGuideState(): GuideState {
   const empty: GuideState = { manualDone: {}, lastStepId: '', lastOpenedAt: '' }
@@ -164,7 +174,7 @@ async function bridgeFetch<T>(path: string, init?: RequestInit, timeoutMs = 4000
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), timeoutMs)
   try {
-    const res = await fetch(`${BRIDGE_URL}${path}`, { ...init, signal: ctrl.signal })
+    const res = await fetch(`${bridgeBaseUrl()}${path}`, { ...init, signal: ctrl.signal })
     if (!res.ok) throw new Error(`bryggan svarade ${res.status}`)
     return (await res.json()) as T
   } finally {

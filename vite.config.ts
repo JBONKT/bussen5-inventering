@@ -4,11 +4,14 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: '127.0.0.1',
+    // 0.0.0.0 so phone/tablet on same LAN can open the app
+    host: true,
     port: 5173,
+    strictPort: true,
   },
   preview: {
-    host: '127.0.0.1',
+    host: true,
     port: 4173,
+    strictPort: true,
   },
 })

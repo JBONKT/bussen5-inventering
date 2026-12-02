@@ -6,10 +6,13 @@ Baseline: **Sodexo 1751** + Bilaga 3. Vanås-utkast = ej i kraft.
 ## Starta
 
 ```bash
-cd /Users/johan/Desktop/bussen5-inventering
+git clone https://github.com/JBONKT/bussen5-inventering.git
+cd bussen5-inventering
 npm install
 npm run dev
 ```
+
+Om du redan har repot: `cd` till klonens rot, sedan `npm install` och `npm run dev`.
 
 Vite lyssnar på alla nätverksgränssnitt. Öppna den **Network**-URL Vite skriver ut (t.ex. `http://192.168.x.x:5173`) i telefonen på samma Wi‑Fi, eller `http://127.0.0.1:5173` på Macen.
 

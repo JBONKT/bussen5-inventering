@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "projekt": "Bussen 5 (Strängnäs) - Sodexo 1751",
+  "steps": [
+    {
+      "id": "s0-forberedelse",
+      "fas": "L0",
+      "titel": "Förberedelse och säkerhet",
+      "tid": "5 min",
+      "manual": true,
+      "mal": "Redo för fält: rätt underlag, ingen brytning, appen öppen.",
+      "gor": [
+        "Ha med: telefon/surfplatta, appen (bussen5-inventering), V4-sammanställningen, foton IMG_3646-3656, blank kvartalschecklista för 0,4 kV.",
+        "Minns reglerna: ingen strömbrytning, inga manövrar, endast okulär inventering + foto. ESA 14 gäller.",
+        "Johan har fullt tillträde - boka inte Menigo i förväg.",
+        "Öppna appen och kolla att seed-raderna finns (Ställverk, 13 rader)."
+      ],
+      "foto": [],
+      "spara": ["Datum och vilka som är på plats (episodic)."],
+      "fahg": "",
+      "appIds": [],
+      "appLink": { "view": "home" },
+      "oppet": []
+    },
+    {
+      "id": "s1-stallverk-oversikt",
+      "fas": "L1",
+      "titel": "Ställverk: ankomst, antal och HT-skylt",
+      "tid": "15-25 min",
+      "prio": 1,
+      "mal": "Bekräfta på plats hur många ställverk/elrum som finns (C1) och dokumentera HT-anläggningen 070636.",
+      "gor": [
+        "Gå direkt till HT-ställverket. Notera längs vägen om du ser fler elrum eller ställverk.",
+        "Foto: rumsdörr + skylt, HT-skylt (fabrikat HT Ställverk AB, order 0070639, ritn. 070636, år ~2001 eller 080116).",
+        "Foto: översikt över hela fronten (T1-T3, sektionering) och väggscheman (huvudledningsschema, effektbrytartabell).",
+        "Fyll raden SV-HT-070636 i appen + anläggningschecklistan (7 punkter).",
+        "Skriv fältbeslut: finns fler huvudställverk än HT 0,4 kV? Ja / Nej / Osäkert."
+      ],
+      "foto": ["SV/HT-070636/rumsdorr.jpg", "SV/HT-070636/ht-skylt.jpg", "SV/HT-070636/oversikt-front.jpg", "SV/HT-070636/vagg-scheman.jpg"],
+      "spara": [
+        "Antal ställverk/elrum bekräftat (C1) - eller 'osäkert'.",
+        "HT-skyltens text ordagrant (fabrikat, order, ritning, år)."
+      ],
+      "fahg": "HV (ställverk/elcentraler = HV alla)",
+      "appIds": ["SV-HT-070636"],
+      "appLink": { "view": "edit", "objekt": "SV-HT-070636" },
+      "oppet": ["C1"]
+    },
+    {
+      "id": "s2-skap-t1",
+      "fas": "L1",
+      "titel": "Skåp T1 (huvudbrytare + utgående fack)",
+      "tid": "~10 min",
+      "prio": 1,
+      "mal": "Komplett rad och checklista för T1. Truckladd 16 A1H och 17 A1J sitter troligen här.",
+      "gor": [
+        "Foto: skåp översikt, närbild huvudbrytare, märkskylt.",
+        "Läs (rör inte): typ ABB SACE E2N 20? trip PR121/P? 2000 A? Status ON / fjäder DISCHARGED?",
+        "Lista utgående fack med ID + lasttext ordagrant. Notera sektioneringsbrytare, mätare/CT.",
+        "Notera damm/skada/anmärkning. Huvudbrytare hade startproblem efter städ 2021 - dokumentera skick, rör inte.",
+        "Fyll T1-checklistan (10 punkter) i appen."
+      ],
+      "foto": ["SV/HT-070636/T1/oversikt.jpg", "SV/HT-070636/T1/huvudbrytare.jpg", "SV/HT-070636/T1/markskylt.jpg"],
+      "spara": ["Typ/trip/märkström för T1 och eventuell avvikelse mot V4.", "Fack-ID:n som sitter i T1."],
+      "fahg": "HV",
+      "appIds": ["T1"],
+      "appLink": { "view": "edit", "objekt": "T1" },
+      "oppet": []
+    },
+    {
+      "id": "s3-skap-t2",
+      "fas": "L1",
+      "titel": "Skåp T2",
+      "tid": "~10 min",
+      "prio": 1,
+      "mal": "Komplett rad och checklista för T2. Truckladd 22 A1D (frys) sitter troligen här.",
+      "gor": [
+        "Samma procedur som T1: foto översikt, huvudbrytare, märkskylt.",
+        "Läs typ/trip/ström och status utan att röra något.",
+        "Lista fack + lasttext ordagrant, sektionering, mätare.",
+        "Fyll T2-checklistan i appen."
+      ],
+      "foto": ["SV/HT-070636/T2/oversikt.jpg", "SV/HT-070636/T2/huvudbrytare.jpg", "SV/HT-070636/T2/markskylt.jpg"],
+      "spara": ["Typ/trip/märkström för T2 och eventuell avvikelse.", "Fack-ID:n som sitter i T2."],
+      "fahg": "HV",
+      "appIds": ["T2"],
+      "appLink": { "view": "edit", "objekt": "T2" },
+      "oppet": []
+    },
+    {
+      "id": "s4-skap-t3",
+      "fas": "L1",
+      "titel": "Skåp T3",
+      "tid": "~10 min",
+      "prio": 1,
+      "mal": "Komplett rad och checklista för T3. Truckladd 32 A1C (frys) och A1P/A1R-skenor sitter troligen här.",
+      "gor": [
+        "Samma procedur: foto översikt, huvudbrytare, märkskylt.",
+        "Läs typ/trip/ström och status. Notera sektioneringsbrytare 2 och Canalis/skenor A1P/A1R.",
+        "Lista fack + lasttext ordagrant. Fyll T3-checklistan."
+      ],
+      "foto": ["SV/HT-070636/T3/oversikt.jpg", "SV/HT-070636/T3/huvudbrytare.jpg", "SV/HT-070636/T3/markskylt.jpg"],
+      "spara": ["Typ/trip/märkström för T3 och eventuell avvikelse.", "Fack-ID:n som sitter i T3."],
+      "fahg": "HV",
+      "appIds": ["T3"],
+      "appLink": { "view": "edit", "objekt": "T3" },
+      "oppet": []
+    },
+    {
+      "id": "s5-truckladd",
+      "fas": "L1",
+      "titel": "Truckladd-fack 16 A1H / 17 A1J / 22 A1D / 32 A1C",
+      "tid": "15-20 min",
+      "prio": 1,
+      "mal": "Verifiera de fyra facken och etikettext ordagrant (MAX vs INSTÄLLD). Lös C2.",
+      "gor": [
+        "Foto per fack: front + etikett. Skriv MAX och INSTÄLLD exakt som det står.",
+        "17 A1J: står det 17 eller 12 på etiketten? (mejlet skrev '12 A1J', V4 och foto säger 17.)",
+        "22 A1D och 32 A1C (frys): MAX 200? In 250? INSTÄLLD 250? Dokumentera, tolka inte.",
+        "16 A1H krånglar enligt mejl - notera status idag, rör inte.",
+        "Notera styrning (tryck/vent 230 VAC, tidrelä) om synlig. Märk aggregatansvar HG, facket i ställverket är HV."
+      ],
+      "foto": ["SV/HT-070636/16-A1H/front.jpg", "SV/HT-070636/16-A1H/etikett.jpg", "SV/HT-070636/17-A1J/etikett.jpg", "SV/HT-070636/22-A1D/etikett.jpg", "SV/HT-070636/32-A1C/etikett.jpg"],
+      "spara": [
+        "C2 avgjord: 17 A1J eller 12 A1J (etikettens exakta text).",
+        "MAX/INSTÄLLD för alla fyra, ordagrant."
+      ],
+      "fahg": "Aggregat = HG, fack i ställverk = HV; saknas i Bilaga 1",
+      "appIds": ["16-A1H", "17-A1J", "22-A1D", "32-A1C"],
+      "appLink": { "view": "list", "module": "stallverk" },
+      "oppet": ["C2"]
+    },
+    {
+      "id": "s6-matare-enlinje",
+      "fas": "L2",
+      "titel": "Matare och enlinje: kylmaskinsskenor + elpanna",
+      "tid": "10 min",
+      "prio": 1,
+      "mal": "Vilket skåp matar kylmaskinsskena 1/2 och elpannan (C6). Grunden för matning -> zon.",
+      "gor": [
+        "Följ enlinjen: Trafo 1-3 -> T1-T3, sektionsbrytare, kylmaskinsskena 1/2 (LT/HT/AS-KYLA), elpanna.",
+        "Foto på enlinjen och på matarfacken. Fyll KYL-SKENA-1 och KYL-SKENA-2.",
+        "Notera reservkraft-gränssnitt om synligt på 0,4 kV (förväntat: HS-sida, C3)."
+      ],
+      "foto": ["SV/HT-070636/enlinje-kyl.jpg", "SV/HT-070636/enlinje-elpanna.jpg"],
+      "spara": ["Skåp -> kylskena 1/2 -> elpanna (C6).", "Reservkraft-gränssnitt synligt ja/nej (C3)."],
+      "fahg": "HV (el fram t.o.m. centraler)",
+      "appIds": ["KYL-SKENA-1", "KYL-SKENA-2"],
+      "appLink": { "view": "list", "module": "stallverk" },
+      "oppet": ["C3", "C6"]
+    },
+    {
+      "id": "s7-ovriga-elrum",
+      "fas": "L1",
+      "titel": "Sök övriga elrum: Elrum 100A, 202, Traforum",
+      "tid": "10-20 min",
+      "prio": 1,
+      "mal": "Avgör C1: finns ett andra huvudställverk? 'Ej påträffat' med datum är ett giltigt svar.",
+      "gor": [
+        "Hitta Elrum 100A, Elrum 202 och Traforum (nämnda på IMG_3646). Anta inte att de är likvärdiga med HT-ställverket.",
+        "För varje rum: foto dörr/skylt, översikt, vad är det? Använd samma checklista om det är ett huvudställverk.",
+        "Sätt status 'Ej påträffat' om rummet inte finns, och skriv datum i anteckningen.",
+        "Svara på fältbeslutet: finns fler huvudställverk än HT 0,4 kV? Om ja: plats + foto-ID."
+      ],
+      "foto": ["SV/ELRUM-100A/dorr.jpg", "SV/ELRUM-202/dorr.jpg", "SV/TRAFORUM/dorr.jpg"],
+      "spara": ["C1 avgjord: antal huvudställverk (1 / 2 / fler) och var.", "Vad Elrum 100A / 202 / Traforum faktiskt är."],
+      "fahg": "HV om huvudställverk/elcentral",
+      "appIds": ["ELRUM-100A", "ELRUM-202", "TRAFORUM"],
+      "appLink": { "view": "list", "module": "stallverk" },
+      "oppet": ["C1"]
+    },
+    {
+      "id": "s8-stallverk-avslut",
+      "fas": "L1",
+      "titel": "Avsluta ställverk: rapportmall och avvikelser",
+      "tid": "15 min",
+      "prio": 1,
+      "manual": true,
+      "mal": "Ställverksspåret klart samma dag: output-mall A-F, avvikelser mot V4/mejl.",
+      "gor": [
+        "Sammanfatta: datum, rum besökta, antal huvudställverk, HT 070636 inventerad ja/nej, övriga elrum.",
+        "Avvikelser: '12' vs 17 A1J, MAX 200 vs INSTÄLLD 250, 16 A1H status, årtal 2001 vs 080116.",
+        "Serviceetiketter / loggbok (Sevab, Assemblin): notera synligt kundnr eller avtalsnr.",
+        "Exportera JSON-backup i appen (WiFi). Skicka bara det som behöver beslut till Linus/Menigo - fältdata väntar inte."
+      ],
+      "foto": [],
+      "spara": ["Ställverksresultat i en mening per C-punkt (C1, C2, C3, C6).", "Datum då ställverksspåret avslutades."],
+      "fahg": "",
+      "appIds": [],
+      "appLink": { "view": "export" },
+      "oppet": ["C1", "C2", "C3", "C6"]
+    },
+    {
+      "id": "s9-kyl-frys",
+      "fas": "L4",
+      "titel": "Kyl och frys: komfortkyla LA01-E4/E5 först, sedan process",
+      "tid": "per zon, korta pass",
+      "prio": 2,
+      "mal": "Komfortkyla kryssas mot Bilaga 1. Processkyl/frys dokumenteras som gap med plats-ID (C4).",
+      "gor": [
+        "Börja i maskinrum/teknikutrymmen, sedan entreer/slussar. Ingen öppning av täta dörrar längre än nödvändigt.",
+        "LA01-E4 och LA01-E5: kylaggregat komfort (HV). Fyll rad per aggregat + foto skylt (köldmedium, effekt, år).",
+        "Processkyl/frys: ny rad per huvudmaskin/aggregat med plats-ID, 'saknas i Bilaga 1', FA/HG blandad (HV äger, HG drift/UH/utbyte).",
+        "Notera temperaturlarm och driftlarm, matning (ställverk + fack-ID), serviceaktör.",
+        "Inga provstopp, ventilvridningar eller elarbeten. Frys: korta pass, halka och kyla."
+      ],
+      "foto": ["KYL/<zon>/<objekt>/skylt.jpg", "KYL/<zon>/<objekt>/oversikt.jpg"],
+      "spara": ["Lista över processkyl/frys-objekt med plats-ID (C4).", "Vilka aggregat som är komfort (LA01-E4/E5) respektive process."],
+      "fahg": "Komfort = HV; process/frys = HV äger, HG drift/UH/utbyte",
+      "appIds": ["LA01-E4", "LA01-E5"],
+      "appLink": { "view": "list", "module": "objekt" },
+      "oppet": ["C4", "C5"]
+    },
+    {
+      "id": "s10-bilaga1-kryss",
+      "fas": "L3",
+      "titel": "Bilaga 1-kryss: 42 ID (finns / saknas / felmärkt)",
+      "tid": "löpande, zon för zon",
+      "prio": 3,
+      "mal": "Varje Bilaga 1-ID får status, plats/rum och foto. Rum saknas i Bilaga 1, så sätt plats i fält (C5).",
+      "gor": [
+        "Gå zon för zon. För varje LA/LV/UC-ID: hittat? plats/rum, status, foto på skylt.",
+        "Avvikelser: ID som saknas på plats, extra objekt som inte finns i Bilaga 1, felmärkning.",
+        "Använd objektlistan i appen (Objektinventering). Sök på ID och filtrera status 'Ej besökt'.",
+        "Rondering och Årsrapportering är avtalsrader, inte fysiska objekt - kryssa som avtalsrader."
+      ],
+      "foto": ["OBJ/<id>/skylt.jpg"],
+      "spara": ["Vilka Bilaga 1-ID som hittats (och var).", "Saknade eller extra objekt (kandidater till gaplistan)."],
+      "fahg": "Per Bilaga 3 (LA/LV/UC oftast HV; LV blandad)",
+      "appModule": "objekt",
+      "appIds": [],
+      "appLink": { "view": "list", "module": "objekt" },
+      "oppet": ["C5", "C7", "C8"]
+    },
+    {
+      "id": "s11-gaplista",
+      "fas": "L5",
+      "titel": "Gaplista och FA/HG-avstämning",
+      "tid": "20 min",
+      "prio": 3,
+      "manual": true,
+      "mal": "Allt som finns på plats men saknas i Bilaga 1, med FA/HG enligt Bilaga 3 original.",
+      "gor": [
+        "Öppna Gaplistan i appen: ställverk, truckladd, processkyl/frys, reservkraft, tillkommande (pumpgropar, truckladdbyggnad, styrsystem).",
+        "Kontrollera FA/HG per rad: ställverk/el fram = HV, truckaggregat och reservkraft = HG, process = HV äger / HG drift.",
+        "Lista öppna C-punkter som fortfarande är olösta och vad som blockerar (oftast inget - fältdata väntar inte).",
+        "Notera att NU 06 och Aff Teknik fortfarande saknas (not, ingen blocker)."
+      ],
+      "foto": [],
+      "spara": ["Gaplistans storlek och de viktigaste posterna.", "Olösta C-punkter efter besöket."],
+      "fahg": "",
+      "appIds": [],
+      "appLink": { "view": "gaps" },
+      "oppet": ["C3", "C4", "C5", "C7", "C8"]
+    },
+    {
+      "id": "s12-export",
+      "fas": "L6",
+      "titel": "Export och överlämning",
+      "tid": "10 min",
+      "prio": 3,
+      "manual": true,
+      "mal": "Paket till Linus/Menigo: CSV till Sheets + JSON-backup med foton + sammanfattning.",
+      "gor": [
+        "Appen -> Export: ladda ner CSV och JSON-backup (kräver WiFi för att dela, data ligger kvar lokalt).",
+        "Fyll rapportmall A-F (sammanfattning, objekttabell, fotoindex, avvikelser, FA/HG + Bilaga 1-gap, frågor).",
+        "Skicka endast det som kräver beslut. Spara slutläget i minnet."
+      ],
+      "foto": [],
+      "spara": ["Datum för export/överlämning och vem som fick den.", "Kvarvarande öppna frågor."],
+      "fahg": "",
+      "appIds": [],
+      "appLink": { "view": "export" },
+      "oppet": []
+    }
+  ]
+}

@@ -59,4 +59,5 @@ export type View =
   | { name: 'new'; module: ModuleId }
   | { name: 'gaps' }
   | { name: 'export' }
+  | { name: 'guide' }
   | { name: 'checklist'; objectId: string }

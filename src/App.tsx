@@ -1,7 +1,18 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
+import { GuidePanel } from './components/GuidePanel'
 import { PhotoCapture } from './components/PhotoCapture'
 import { BILAGA1_IDS, META, SYSTEM_TYPES } from './data/seed'
 import { downloadText, stamp, toCsv, toJsonBackup } from './lib/export'
+import {
+  allStatuses,
+  GUIDE_STEPS,
+  loadGuideState,
+  nextOpenIndex,
+  saveGuideState,
+  type GuideLink,
+  type GuideState,
+} from './lib/guide'
+import { useBridgeSync } from './lib/useBridgeSync'
 import {
   createBlank,
   deleteObject,
@@ -31,6 +42,15 @@ export default function App() {
   const [statusFilter, setStatusFilter] = useState<Status | 'alla'>('alla')
   const [draft, setDraft] = useState<InventoryObject | null>(null)
   const [msg, setMsg] = useState('')
+  const [guide, setGuideState] = useState<GuideState>(() => loadGuideState())
+
+  const setGuide = useCallback((next: GuideState) => {
+    saveGuideState(next)
+    setGuideState(next)
+  }, [])
+  const bridge = useBridgeSync(objects, guide, setGuide)
+  const statuses = useMemo(() => allStatuses(objects, guide), [objects, guide])
+  const nextStepIdx = nextOpenIndex(statuses)
 
   const stallverk = useMemo(
     () => objects.filter((o) => o.module === 'stallverk'),
@@ -57,6 +77,33 @@ export default function App() {
     if (!obj) return
     setDraft({ ...obj })
     setView({ name: 'edit', objectId: id })
+  }
+
+  function navigateGuide(link: GuideLink) {
+    switch (link.view) {
+      case 'home':
+        setView({ name: 'home' })
+        return
+      case 'edit': {
+        const obj = objects.find((o) => o.inventarieId === link.objekt)
+        if (obj) openEdit(obj.id)
+        else setMsg(`Objektet ${link.objekt} finns inte i listan`)
+        return
+      }
+      case 'list':
+        openList(link.module)
+        return
+      case 'gaps':
+        setView({ name: 'gaps' })
+        return
+      case 'export':
+        setView({ name: 'export' })
+        return
+      default: {
+        const never: never = link
+        return never
+      }
+    }
   }
 
   function openNew(module: ModuleId) {
@@ -139,9 +186,11 @@ export default function App() {
             ? 'Gap vs Bilaga 1'
             : view.name === 'export'
               ? 'Export'
-              : view.name === 'checklist'
-                ? 'Checklista'
-                : draft?.inventarieId || 'Objekt'
+              : view.name === 'guide'
+                ? 'HauHau-guide'
+                : view.name === 'checklist'
+                  ? 'Checklista'
+                  : draft?.inventarieId || 'Objekt'
 
   return (
     <div className="app">
@@ -210,6 +259,29 @@ export default function App() {
               </div>
             </div>
 
+            <button
+              type="button"
+              className="module-btn prio guide-home"
+              onClick={() => {
+                setGuide({ ...guide, lastOpenedAt: new Date().toISOString() })
+                setView({ name: 'guide' })
+              }}
+            >
+              <span className="badge">HauHau-guide</span>
+              <span className="label">
+                {nextStepIdx >= 0
+                  ? `${guide.lastStepId ? 'Fortsätt' : 'Starta'}: steg ${nextStepIdx} · ${GUIDE_STEPS[nextStepIdx].titel}`
+                  : 'Alla steg klara'}
+              </span>
+              <span className="hint">
+                {statuses.filter((x) => x.done).length} av {GUIDE_STEPS.length} steg klara
+                {guide.lastOpenedAt
+                  ? ` · senast ${new Date(guide.lastOpenedAt).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' })}`
+                  : ''}
+                {bridge.online ? ' · HauHau ansluten' : ''}
+              </span>
+            </button>
+
             <div className="module-grid">
               <button type="button" className="module-btn prio" onClick={() => openList('stallverk')}>
                 <span className="badge">Prio 1</span>
@@ -236,6 +308,16 @@ export default function App() {
 
             <p className="footer-note">{META.baseline}</p>
           </>
+        )}
+
+        {view.name === 'guide' && (
+          <GuidePanel
+            guide={guide}
+            statuses={statuses}
+            bridge={bridge}
+            onChange={setGuide}
+            onNavigate={navigateGuide}
+          />
         )}
 
         {view.name === 'list' && (

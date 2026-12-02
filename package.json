@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "bridge": "node scripts/hauhau-bridge.mjs",
+    "sync-steps": "cp \"$HOME/HauHau-CLI/skills/bussen5-inventering/steps.json\" src/data/guide-steps.json",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"

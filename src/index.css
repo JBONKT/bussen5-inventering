@@ -474,3 +474,122 @@ a {
   color: var(--muted);
   padding: 2rem 1rem;
 }
+
+.guide-home {
+  width: 100%;
+}
+
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.guide-progress p {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.guide-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.guide-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.guide-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.guide-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.guide-card h3 {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.guide-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.guide-goal {
+  margin: 0;
+}
+
+.guide-why,
+.guide-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.guide-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+}
+
+.guide-list.mono {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.guide-actions {
+  margin-top: 0.3rem;
+}
+
+.guide-current {
+  border-color: var(--accent);
+}
+
+.guide-answer {
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 50vh;
+  overflow: auto;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.dot.on {
+  background: var(--ok);
+}

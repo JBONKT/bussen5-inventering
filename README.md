@@ -46,4 +46,57 @@ Bryggan delar framsteg via `~/.hauhau/bussen5/progress.json`: appen skickar obje
 - Export CSV + JSON-backup (foton som base64)
 - Offline: localStorage + enkel service worker
 
+## Export (CSV och JSON-backup)
+
+Data sparas lokalt i webbläsaren (localStorage + IndexedDB för foton). Exportera från appen när du vill ta en säker kopia eller flytta data till Macen.
+
+### I appen
+
+1. Öppna inventeringsappen (dev eller preview).
+2. Gå till export/backup (samma flöde som guidesteget **s12-export**).
+3. Välj:
+   - **CSV** — tabell med objektfält och `photoCount` (ingen bilddata). Bra för Excel/Sheets.
+   - **JSON-backup** — full portabel dump: `meta`, `objects` och `photos` med `dataBase64`.
+4. Filen laddas ner i enheten (på Mac ofta `~/Downloads/`).
+
+Filnamn (tidsstämpel):
+
+- `bussen5-inventering-YYYYMMDD-HHMM.csv`
+- `bussen5-backup-YYYYMMDD-HHMM.json`
+
+Implementation: `src/lib/export.ts` (`toCsv`, `toJsonBackup`, `downloadText`).
+
+### JSON-backup-format
+
+```json
+{
+  "meta": { "fastighet": "...", "exportedAt": "ISO-8601", "photoMetaCount": 0 },
+  "objects": [ { "id": "...", "status": "ok|ej_besokt|...", "photoIds": [], "...": "..." } ],
+  "photos": [ { "id": "...", "objectId": "...", "mimeType": "image/jpeg", "createdAt": "...", "caption": "", "dataBase64": "..." } ]
+}
+```
+
+Backupfilen kan bli stor (tiotals–hundratals MB) när foton ingår.
+
+### Repo-kopia under `backups/`
+
+Fältbackuper som checkas in ligger i `backups/` (spåras med **Git LFS** — filer över GitHubs ~100 MB-gräns).
+
+```bash
+# Krävs en gång per klon/maskin
+brew install git-lfs   # eller motsvarande
+git lfs install
+git lfs pull           # hämta riktigt LFS-innehåll efter clone
+
+# Lägg in en ny export från Downloads
+cp ~/Downloads/bussen5-backup-YYYYMMDD-HHMM.json backups/
+git add backups .gitattributes README.md
+git commit -m "Add field backup YYYYMMDD-HHMM"
+git push
+```
+
+Aktuell incheckad backup: `backups/bussen5-backup-20261202-0820.json` (55 objekt, 10 foton vid export).
+
+CSV-exporter checkas normalt **inte** in (lätta att återskapa); behåll dem lokalt vid behov.
+
 Se Project-store: `docs/inventeringsapp.md`.
